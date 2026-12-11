@@ -113,6 +113,22 @@
         .nav-link:active {
             background: #e2e8f0;
         }
+        /* Three nav buttons no longer fit beside the title on narrow phones */
+        @media (max-width: 430px) {
+            .top-bar {
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+            .top-nav {
+                width: 100%;
+            }
+            .nav-link {
+                flex: 1;
+                justify-content: center;
+                padding: 6px 4px;
+                font-size: 0.72rem;
+            }
+        }
 
         .container {
             padding: 16px;
@@ -134,7 +150,7 @@
         .minimal-card {
             background: var(--card-bg);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 6px;
             overflow: hidden;
             margin-bottom: 14px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.03);
@@ -177,7 +193,7 @@
             font-size: 0.7rem;
             font-weight: 700;
             padding: 2px 6px;
-            border-radius: 6px;
+            border-radius: 3px;
             white-space: nowrap;
         }
         
@@ -191,7 +207,7 @@
             font-size: 0.75rem;
             font-weight: 700;
             padding: 6px 10px;
-            border-radius: 6px;
+            border-radius: 3px;
             margin-top: 8px;
         }
 
@@ -221,7 +237,7 @@
             width: 105px;
             height: 70px;
             object-fit: cover;
-            border-radius: 6px;
+            border-radius: 3px;
             border: 1px solid var(--border);
             display: block;
         }
@@ -264,7 +280,7 @@
             background: #fff7ed;
             border-left: 4px solid var(--accent-warm);
             padding: 4px 14px;
-            border-radius: 6px;
+            border-radius: 3px;
             display: inline-block;
             margin-bottom: 8px;
         }
@@ -273,7 +289,7 @@
             padding: 10px 12px;
             background: #f8fafc;
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: 4px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.04);
         }
         .place-block:last-child {
@@ -301,7 +317,7 @@
             text-decoration: none;
             background: #eff6ff;
             padding: 1px 6px;
-            border-radius: 4px;
+            border-radius: 2px;
             font-size: 0.75rem;
             border: 1px solid #bfdbfe;
         }
@@ -310,7 +326,7 @@
             color: #0369a1;
             background: #e0f2fe;
             padding: 1px 5px;
-            border-radius: 4px;
+            border-radius: 2px;
             font-weight: 600;
         }
         .transport-info {
@@ -318,7 +334,7 @@
             color: #92400e;
             background: #fef3c7;
             padding: 3px 8px;
-            border-radius: 6px;
+            border-radius: 3px;
             display: inline-block;
             margin-top: 3px;
             font-weight: 500;
@@ -341,7 +357,7 @@
         }
         .modal-content {
             background: white;
-            border-radius: 16px;
+            border-radius: 6px;
             max-width: 500px;
             width: 100%;
             max-height: 85vh;
@@ -377,11 +393,31 @@
         }
         .flight-card {
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: 4px;
             padding: 10px;
             margin-bottom: 10px;
             background: #fafafa;
             font-size: 0.82rem;
+        }
+        /* Compact key/value table used by the car pickup & return steps */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.78rem;
+            margin-top: 8px;
+        }
+        .info-table th,
+        .info-table td {
+            border: 1px solid var(--border);
+            padding: 4px 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .info-table th {
+            background: #f8fafc;
+            color: var(--primary);
+            font-weight: 700;
+            width: 38%;
         }
         /* Collapsible cards: toggle icon + one-line summary */
         .place-block, .minimal-card { position: relative; }
@@ -399,7 +435,7 @@
             background: #ffffff;
             color: var(--primary);
             border: 1px solid var(--border);
-            border-radius: 6px;
+            border-radius: 3px;
             cursor: pointer;
         }
         .card-toggle .mi { font-size: 18px; vertical-align: 0; }
@@ -428,7 +464,7 @@
             min-width: 20px;
             height: 20px;
             padding: 0 6px;
-            border-radius: 10px;
+            border-radius: 5px;
             background: var(--primary);
             color: #ffffff;
             font-size: 0.72rem;
@@ -442,7 +478,7 @@
             min-width: 26px;
             height: 26px;
             padding: 0 7px;
-            border-radius: 13px;
+            border-radius: 4px;
             background: var(--primary);
             color: #ffffff;
             border: 2px solid #ffffff;
@@ -463,7 +499,7 @@
             aspect-ratio: 4 / 3;
             object-fit: cover;
             display: block;
-            border-radius: 6px;
+            border-radius: 3px;
             background: #cbd5e1;
         }
         .place-block .card-summary { padding-right: 0; }
@@ -478,6 +514,7 @@
         <div class="top-nav">
             <button class="nav-link" onclick="openHotelModal()"><span class="mi">hotel</span> ที่พัก</button>
             <button class="nav-link" onclick="openFlightModal()"><span class="mi">flight</span> เที่ยวบิน</button>
+            <button class="nav-link" onclick="openCarModal()"><span class="mi">car_rental</span> รถเช่า</button>
         </div>
     </div>
 
@@ -488,7 +525,8 @@
 
         <!-- 2. Trip Detail Schedule -->
         <div class="section-title"><span class="mi">calendar_month</span> แผนเที่ยวประจำวัน (3-9 กุมภาพันธ์ 2027)</div>
-        <div style="background: white; border: 1px solid var(--border); border-radius: 12px; padding: 14px;">
+
+        <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 14px;">
             <div class="timeline">
                 
                 <!-- Day 1 -->
@@ -502,22 +540,33 @@
                     
                     <div class="place-block">
                         <div class="place-header"><span class="mi">flight_land</span> 10:40 ถึงสนามบิน New Chitose Airport <span class="jp-name">(新千歳空港)</span> <a href="https://maps.google.com/?q=New+Chitose+Airport" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~45 กม.</span></div>
-                        <div class="transport-info">คำแนะนำการเดินทาง: นั่งรถไฟ JR Rapid Airport ตรงเข้าเมือง ใช้เวลาประมาณ 37 นาที</div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: รับกระเป๋าแล้วไปที่เคาน์เตอร์/จุดรับรถเช่า Toyota Rent a Car บริเวณสนามบิน แล้วขับรถเข้าเมืองซัปโปโร (~45 กม. / ~1 ชม.)</div>
+                    </div>
+
+                    <div class="place-block">
+                        <div class="place-header"><span class="mi">car_rental</span> 12:00 รับรถเช่า Toyota Rent a Car สาขาปอปลาร์ สนามบินชิน-ชิโตเซะ <span class="jp-name">(トヨタレンタカー 新千歳空港ポプラ店)</span> <a href="https://maps.google.com/?q=Toyota+Rent+a+Car+Shin-Chitose+Airport+Poplar" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~45 กม. ถึงซัปโปโร</span></div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: รถรับส่ง (shuttle bus) จากสนามบินไปที่สาขาปอปลาร์ ใช้เวลาประมาณ 10-15 นาที ต้องแสดงใบขับขี่ที่ใช้ขับในญี่ปุ่นได้ และหนังสือเดินทาง</div>
+                        <table class="info-table">
+                            <tr><th>วัน-เวลารับรถ<br><span style="font-weight:400; color:var(--text-muted);">出発日時</span></th><td>3 ก.พ. 2027 เวลา 12:00 น.</td></tr>
+                            <tr><th>สถานที่รับรถ<br><span style="font-weight:400; color:var(--text-muted);">出発店舗</span></th><td>สาขาปอปลาร์ สนามบินชิน-ชิโตเซะ<br><span class="jp-name">トヨタレンタカー 新千歳空港ポプラ店</span><br>758-137 Bibi, Chitose-shi, Hokkaido 066-0012<br>（北海道千歳市美々758-137）<br>โทร <a href="tel:+81123230100" style="color:var(--accent); text-decoration:none;">0123-23-0100</a></td></tr>
+                                                        <tr><th>รุ่นรถยนต์<br><span style="font-weight:400; color:var(--text-muted);">車両クラス</span></th><td>คลาส SUV2 — YARIS CROSS Hybrid</td></tr>
+                                                        <tr><th>เลขที่การจอง<br><span style="font-weight:400; color:var(--text-muted);">予約番号</span></th><td>99964122200</td></tr>
+                        </table>
                     </div>
 
                     <div class="place-block">
                         <div class="place-header"><span class="mi">hotel</span> 15:00 เช็คอิน Hotel Livemax Sapporo Susukino <span class="jp-name">(ホテルリブマックス札幌すすきの)</span> <a href="https://maps.google.com/?q=Hotel+Livemax+Sapporo+Susukino" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~0 กม. (จุดศูนย์กลางที่พัก)</span></div>
-                        <div class="transport-info">คำแนะนำการเดินทาง: เดินจากสถานีรถไฟใต้ดิน Hosui-Susukino หรือ Susukino ประมาณ 5-7 นาที</div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: ขับรถจากสนามบินถึงโรงแรม (~45 กม. / ~1 ชม.) จอดรถที่ลานจอดใกล้โรงแรม (ย่านซูซูกิโนะที่จอดมีจำกัดและเสียค่าจอด) แล้วเดินเข้าโรงแรม</div>
                     </div>
 
                     <div class="place-block">
                         <div class="place-header"><span class="mi">location_city</span> เดินเล่นย่าน Susukino <span class="jp-name">(すすきの)</span> <a href="https://maps.google.com/?q=Susukino" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~0.5 กม.</span></div>
-                        <div class="transport-info">คำแนะนำการเดินทาง: เดินเท้าจากโรงแรมเพียง 6 นาที</div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: จอดรถไว้ที่ลานจอดใกล้โรงแรมแล้วเดินเข้าสู่ย่านซูซูกิโนะเพียง 6 นาที (ไม่แนะนำให้ขับรถเข้าไปในซอย)</div>
                     </div>
 
                     <div class="place-block">
                         <div class="place-header"><span class="mi">ramen_dining</span> ทานมิโซะราเมงที่ Ganso Ramen Yokocho <span class="jp-name">(元祖ラーメン横丁)</span> <a href="https://maps.google.com/?q=Ganso+Ramen+Yokocho+Sapporo" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~0.4 กม.</span></div>
-                        <div class="transport-info">คำแนะนำการเดินทาง: เดินเท้าจากย่าน Susukino เพียง 5 นาที</div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: เดินเท้าต่อจากย่านซูซูกิโนะเพียง 5 นาที (จอดรถไว้ที่เดิม ไม่ต้องขยับรถ)</div>
                     </div>
                 </div>
 
@@ -527,12 +576,12 @@
                     
                     <div class="place-block">
                         <div class="place-header"><span class="mi">pets</span> สวนสัตว์หิมะ Maruyama Zoo <span class="jp-name">(札幌市円山動物園)</span> <a href="https://maps.google.com/?q=Maruyama+Zoo" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~5 กม.</span></div>
-                        <div class="transport-info">คำแนะนำการเดินทาง: นั่งรถไฟใต้ดิน Tozai Line ลงสถานี Maruyama Koen แล้วเดินต่อ หรือนั่งแท็กซี่ประมาณ 15 นาที</div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: ขับรถจากโรงแรมไปสวนสัตว์ประมาณ 20-25 นาที (~5 กม.) มีลานจอดรถของสวนสัตว์ (เสียค่าจอด)</div>
                     </div>
 
                     <div class="place-block">
                         <div class="place-header"><span class="mi">ac_unit</span> ชมงานหิมะวันแรกที่ Odori Park <span class="jp-name">(大通公園)</span> <a href="https://maps.google.com/?q=Odori+Park" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~1 กม.</span></div>
-                        <div class="transport-info">คำแนะนำการเดินทาง: เดินทางใต้ดิน Polar Town หรือนั่งรถไฟใต้ดิน Namboku Line เพียง 1 สถานี</div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: ขับรถจากสวนสัตว์กลับเข้าเมืองประมาณ 20 นาที แล้วจอดที่ลานจอดใต้ดินแถวสวนโอโดริ (หรือจอดที่โรงแรมแล้วเดิน ~15 นาที)</div>
                     </div>
 
                     <div class="place-block">
@@ -542,7 +591,7 @@
 
                     <div class="place-block">
                         <div class="place-header"><span class="mi">set_meal</span> ทานข้าวหน้าไข่ปลาแซลมอนล้นชาม Umi Hachikyo <span class="jp-name">(海味 はちきょう)</span> <a href="https://maps.google.com/?q=Umi+Hachikyo+Sapporo" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~0.5 กม.</span></div>
-                        <div class="transport-info">คำแนะนำการเดินทาง: เดินเท้าจากหอคอยกลับมาย่าน Susukino ใช้เวลาเดินประมาณ 6 นาที</div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: เดินเท้าจากหอคอยกลับมาย่านซูซูกิโนะประมาณ 6 นาที (จอดรถไว้ที่เดิม)</div>
                     </div>
                 </div>
 
@@ -552,17 +601,17 @@
                     
                     <div class="place-block">
                         <div class="place-header"><span class="mi">temple_buddhist</span> ชมเนินพระพุทธรูปกลางหิมะ Hill of the Buddha <span class="jp-name">(頭大仏)</span> <a href="https://maps.google.com/?q=Hill+of+the+Buddha+Sapporo" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~17 กม.</span></div>
-                        <div class="transport-info">คำแนะนำการเดินทาง: นั่งรถไฟใต้ดิน Namboku Line ลงสุดสายที่สถานี Makomanai แล้วต่อรถบัส Chuo Bus สาย 106 หรือนั่งแท็กซี่ประมาณ 30 นาที</div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: ขับรถจากโรงแรมไปทางใต้ประมาณ 30-40 นาที (~17 กม.) ไปยัง Makomanai Takino Cemetery มีลานจอดรถในบริเวณทางเข้า</div>
                     </div>
 
                     <div class="place-block">
                         <div class="place-header"><span class="mi">restaurant</span> ทานข้าวหน้าซีฟู้ด/ขาปูย่างที่ Nijo Market <span class="jp-name">(二条市場)</span> <a href="https://maps.google.com/?q=Nijo+Market+Sapporo" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~1 กม.</span></div>
-                        <div class="transport-info">คำแนะนำการเดินทาง: นั่งรถไฟใต้ดินกลับเข้าเมืองมาลงสถานี Odori แล้วเดินต่อ 12 นาที</div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: ขับรถกลับเข้าเมืองประมาณ 30-40 นาที แล้วจอดที่ลานจอดใกล้ตลาด Nijo (เสียค่าจอด) หรือจอดที่โรงแรมแล้วเดิน ~12 นาที</div>
                     </div>
 
                     <div class="place-block">
                         <div class="place-header"><span class="mi">ramen_dining</span> ซดราเมงซุปมันกุ้งเข้มข้น Ebisoba Ichigen <span class="jp-name">(えびそば一幻 総本店)</span> <a href="https://maps.google.com/?q=Ebisoba+Ichigen+Sohonten" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~0.6 กม.</span></div>
-                        <div class="transport-info">คำแนะนำการเดินทาง: เดินเท้าจากโรงแรมที่พักเพียง 7 นาที</div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: เดินเท้าจากโรงแรมที่พักเพียง 7 นาที (จอดรถไว้ที่ลานจอดใกล้โรงแรม)</div>
                     </div>
                 </div>
 
@@ -572,7 +621,7 @@
                     
                     <div class="place-block">
                         <div class="place-header"><span class="mi">directions_car</span> ออกเดินทาง Road Trip ไป Biei <span class="jp-name">(美瑛町)</span> <a href="https://maps.google.com/?q=Sapporo+to+Shirahige+Waterfall+Biei" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~150 กม.</span></div>
-                        <div class="transport-info">คำแนะนำการเดินทาง: ขับรถเช่าระบบ 4WD พร้อมล้อ Snow Tires ออกทางด่วน หรือซื้อดีล Day Tour รถบัสท่องเที่ยว</div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: ขับรถเองด้วย YARIS CROSS Hybrid (ระบบ 4WD + ยาง Snow Tires) จากซัปโปโรขึ้นเหนือผ่านทางหลวงหมายเลข 237/452 ประมาณ 2-2.5 ชม. ออกเช้าเพื่อเผื่อเวลาเพราะถนนมีหิมะ</div>
                     </div>
 
                     <div class="place-block">
@@ -597,27 +646,27 @@
                     
                     <div class="place-block">
                         <div class="place-header"><span class="mi">downhill_skiing</span> เล่นสไลเดอร์หิมะที่ Takino Snow World <span class="jp-name">(滝野スノーワールド)</span> <a href="https://maps.google.com/?q=Takino+Snow+World" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~18 กม.</span></div>
-                        <div class="transport-info">คำแนะนำการเดินทาง: นั่งรถไฟใต้ดิน Namboku Line ลงสถานี Makomanai แล้วต่อรถบัส Chuo สาย 106 ลงที่สวน</div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: ขับรถจากโรงแรมไปทางใต้ประมาณ 45 นาที (~20 กม.) มีลานจอดรถของสวน (เสียค่าจอด) ควรไปถึงก่อน 10:00</div>
                     </div>
 
                     <div class="place-block">
                         <div class="place-header"><span class="mi">landscape</span> ชมวิวเมือง 360 องศา Mount Moiwa <span class="jp-name">(藻岩山)</span> <a href="https://maps.google.com/?q=Mount+Moiwa+Sapporo" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~4.5 กม.</span></div>
-                        <div class="transport-info">คำแนะนำการเดินทาง: นั่งรถราง Tram จาก Susukino ลงสถานี Ropeway Iriguchi แล้วต่อ Shuttle Bus ฟรีไปขึ้นกระเช้า</div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: ขับรถจาก Takino กลับเข้าเมืองประมาณ 40 นาที ไปจอดที่ลานจอดของสถานีกระเช้า Mount Moiwa Ropeway (มี shuttle ฟรีจากลานจอดถึงสถานี)</div>
                     </div>
 
                     <div class="place-block">
                         <div class="place-header"><span class="mi">set_meal</span> ทานซูชิสายพานพรีเมียม Nemuro Hanamaru <span class="jp-name">(根室花まる)</span> <a href="https://maps.google.com/?q=Nemuro+Hanamaru+JR+Tower+Sapporo" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~2 กม.</span></div>
-                        <div class="transport-info">คำแนะนำการเดินทาง: นั่งรถไฟใต้ดิน Namboku Line มาลงสถานี JR Sapporo ร้านตั้งอยู่ในตึก JR Tower Stellar Place ชั้น 6</div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: ขับรถไปจอดที่ลานจอดใต้ดินแถวสถานี Sapporo / JR Tower (เสียค่าจอด) ร้านอยู่บนตึก JR Tower Stellar Place ชั้น 6</div>
                     </div>
 
                     <div class="place-block">
                         <div class="place-header"><span class="mi">icecream</span> ทานพาร์เฟต์ดึก Parfaiteria MiL <span class="jp-name">(夜パフェ専門店 パフェテリア ミル)</span> <a href="https://maps.google.com/?q=Parfaiteria+MiL+Sapporo" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~0.5 กม.</span></div>
-                        <div class="transport-info">คำแนะนำการเดินทาง: เดินเท้าจากย่าน Susukino เพียง 6 นาที</div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: จอดรถที่ลานจอดใกล้โรงแรมแล้วเดินในย่านซูซูกิโนะประมาณ 6 นาที (ไม่ต้องขับรถเข้าไป)</div>
                     </div>
 
                     <div class="place-block">
                         <div class="place-header"><span class="mi">restaurant</span> ทานคอร์สมื้อปูเต็มอิ่ม Kani Honke <span class="jp-name">(札幌かに本家 すすきの店)</span> <a href="https://maps.google.com/?q=Kani+Honke+Sapporo+Susukino" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~0.5 กม.</span></div>
-                        <div class="transport-info">คำแนะนำการเดินทาง: เดินเท้าจากร้านพาร์เฟต์ในย่าน Susukino เพียง 1-2 นาที และจากโรงแรมเพียง 6 นาที</div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: ขับรถกลับมาที่ซูซูกิโนะประมาณ 10 นาที จอดรถที่ลานจอดใกล้โรงแรมแล้วเดินต่อ 1-2 นาที</div>
                     </div>
                 </div>
 
@@ -627,17 +676,17 @@
                     
                     <div class="place-block">
                         <div class="place-header"><span class="mi">shopping_bag</span> เดินช้อปปิ้งของฝากถนนคนเดิน Tanukikoji <span class="jp-name">(狸小路商店街)</span> <a href="https://maps.google.com/?q=Tanukikoji+Shopping+Street" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~0.6 กม.</span></div>
-                        <div class="transport-info">คำแนะนำการเดินทาง: เดินเท้าจากโรงแรมเพียง 7 นาที</div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: จอดรถที่ลานจอดใกล้โรงแรมแล้วเดินเท้าเพียง 7 นาที</div>
                     </div>
 
                     <div class="place-block">
                         <div class="place-header"><span class="mi">local_drink</span> ชิมซอฟต์เสิร์ฟไอศกรีมคู่เหล้าหวาน Milk Mura <span class="jp-name">(ミルク村)</span> <a href="https://maps.google.com/?q=Milk+Mura+Sapporo" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~0.5 กม.</span></div>
-                        <div class="transport-info">คำแนะนำการเดินทาง: เดินเท้าจากถนนคนเดิน Tanukikoji เพียง 5 นาที</div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: เดินเท้าต่อจากถนนคนเดิน Tanukikoji เพียง 5 นาที (จอดรถไว้ที่เดิม)</div>
                     </div>
 
                     <div class="place-block">
                         <div class="place-header"><span class="mi">kebab_dining</span> มื้ออำลาด้วยเนื้อเจงกิสข่านย่าน Susukino <span class="jp-name">(すすきの ジンギスカン)</span> <a href="https://maps.google.com/?q=Susukino+Jingisukan" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~0.4 กม.</span></div>
-                        <div class="transport-info">คำแนะนำการเดินทาง: เดินเท้ากลับมาที่ย่าน Susukino เพียง 5 นาที</div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: เดินเท้ากลับมาที่ร้านในย่านซูซูกิโนะเพียง 5 นาที (คืนนี้ไม่ต้องขยับรถ)</div>
                     </div>
                 </div>
 
@@ -646,8 +695,19 @@
                     <span class="day-title">DAY 7 — อังคาร 9 ก.พ. 2027</span>
                     
                     <div class="place-block">
-                        <div class="place-header"><span class="mi">flight_takeoff</span> 08:30 เดินทางถึงสนามบิน New Chitose Airport <span class="jp-name">(新千歳空港)</span> <a href="https://maps.google.com/?q=New+Chitose+Airport" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~45 กม.</span></div>
-                        <div class="transport-info">คำแนะนำการเดินทาง: เช็คเอาต์ 07:30 นั่งรถไฟ JR Rapid Airport จากสถานี Sapporo หรือแท็กซี่ตรงไปสนามบิน (~45 นาที)</div>
+                        <div class="place-header"><span class="mi">directions_car</span> 07:30 เช็คเอาต์โรงแรม & ขับรถไปสนามบินชิน-ชิโตเซะ <span class="jp-name">(新千歳空港)</span> <a href="https://maps.google.com/?q=New+Chitose+Airport" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~45 กม.</span></div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: เช็คเอาต์ 07:30 แล้วขับรถจากซัปโปโรไปที่สาขาปอปลาร์ สนามบินชิน-ชิโตเซะ ใช้เวลาประมาณ 1 ชม. เผื่อเวลาไว้สำหรับคืนรถและรับส่งไปอาคารผู้โดยสาร</div>
+                    </div>
+
+                    <div class="place-block">
+                        <div class="place-header"><span class="mi">car_rental</span> 09:00 คืนรถเช่า Toyota Rent a Car สาขาปอปลาร์ สนามบินชิน-ชิโตเซะ <span class="jp-name">(トヨタレンタカー 新千歳空港ポプラ店)</span> <a href="https://maps.google.com/?q=Toyota+Rent+a+Car+Shin-Chitose+Airport+Poplar" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">ถึงสนามบิน ~10 นาที</span></div>
+                        <div class="transport-info">คำแนะนำการเดินทาง: คืนรถที่สาขาเดียวกันกับตอนรับรถ แล้วนั่งรถรับส่งของสาขาไปอาคารผู้โดยสารสนามบินชิน-ชิโตเซะ (เหลือเวลา ~2 ชม. ก่อนเที่ยวบิน 11:55)</div>
+                        <table class="info-table">
+                            <tr><th>วัน-เวลาคืนรถ<br><span style="font-weight:400; color:var(--text-muted);">返却日時</span></th><td>9 ก.พ. 2027 เวลา 09:00 น.</td></tr>
+                            <tr><th>สถานที่คืนรถ<br><span style="font-weight:400; color:var(--text-muted);">返却店舗</span></th><td>สาขาปอปลาร์ สนามบินชิน-ชิโตเซะ<br><span class="jp-name">トヨタレンタカー 新千歳空港ポプラ店</span><br>758-137 Bibi, Chitose-shi, Hokkaido 066-0012<br>（北海道千歳市美々758-137）<br>โทร <a href="tel:+81123230100" style="color:var(--accent); text-decoration:none;">0123-23-0100</a></td></tr>
+                                                        <tr><th>รุ่นรถยนต์<br><span style="font-weight:400; color:var(--text-muted);">車両クラス</span></th><td>คลาส SUV2 — YARIS CROSS Hybrid</td></tr>
+                                                        <tr><th>เลขที่การจอง<br><span style="font-weight:400; color:var(--text-muted);">予約番号</span></th><td>99964122200</td></tr>
+                        </table>
                     </div>
 
                     <div class="place-block">
@@ -901,7 +961,7 @@
             <button class="modal-close" onclick="closeModal('hotelModal')"><span class="mi">close</span></button>
             <h3 style="margin-top:0; color:var(--primary); font-size:1.15rem;"><a href="docs/Confirmation_for_Booking_ID_%23_2045501999.pdf" target="_blank" rel="noopener" title="เปิด PDF ใบยืนยันการจอง" style="color:inherit; text-decoration:none;"><span class="mi">hotel</span> รายละเอียดที่พัก (Hotel Details) <span class="mi">picture_as_pdf</span></a></h3>
             
-            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80" style="width:100%; height:150px; object-fit:cover; border-radius:10px; margin:6px 0;" alt="Hotel Livemax">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80" style="width:100%; height:150px; object-fit:cover; border-radius:5px; margin:6px 0;" alt="Hotel Livemax">
             
             <strong style="font-size:1.05rem; color:var(--accent); display:block;">Hotel Livemax Sapporo Susukino</strong>
             <div style="font-size:0.85rem; color:var(--text-muted); font-weight:bold;">ホテルリブマックス 札幌すすきの</div>
@@ -912,10 +972,10 @@
             </div>
 
             <details style="margin-bottom:12px;">
-                <summary style="cursor:pointer; font-weight:bold; font-size:0.85rem; color:var(--text-muted); padding:8px 12px; border:1px dashed #cbd5e1; border-radius:8px;"><span class="mi">receipt_long</span> รายละเอียดการจองและการชำระเงิน (กดเพื่อดู)</summary>
+                <summary style="cursor:pointer; font-weight:bold; font-size:0.85rem; color:var(--text-muted); padding:8px 12px; border:1px dashed #cbd5e1; border-radius:4px;"><span class="mi">receipt_long</span> รายละเอียดการจองและการชำระเงิน (กดเพื่อดู)</summary>
             <div style="margin-top:10px;">
             <!-- รายละเอียดการจอง -->
-            <div style="background:#f1f5f9; padding:10px 12px; border-radius:8px; margin-bottom:10px; font-size:0.82rem;">
+            <div style="background:#f1f5f9; padding:10px 12px; border-radius:4px; margin-bottom:10px; font-size:0.82rem;">
                 <div style="font-weight:bold; color:var(--primary); margin-bottom:6px; border-bottom:1px solid #cbd5e1; padding-bottom:4px;"><span class="mi">push_pin</span> รายละเอียดการจอง</div>
                 <div style="color:#e11d48; font-weight:bold; margin-bottom:2px;"><span class="mi">bookmark</span> เลขที่ใบจอง: 2045501999</div>
                 <div><strong>เช็คอิน / เช็คเอาท์:</strong> 3 ก.พ. 2027 ➔ 9 ก.พ. 2027</div>
@@ -930,7 +990,7 @@
             </div>
 
             <!-- นโยบายและหมายเหตุสำคัญ -->
-            <div style="background:#fef2f2; border:1px solid #fecaca; padding:10px 12px; border-radius:8px; margin-bottom:10px; font-size:0.8rem; color:#7f1d1d;">
+            <div style="background:#fef2f2; border:1px solid #fecaca; padding:10px 12px; border-radius:4px; margin-bottom:10px; font-size:0.8rem; color:#7f1d1d;">
                 <div style="font-weight:bold; margin-bottom:4px;"><span class="mi">info</span> นโยบายและหมายเหตุสำคัญ</div>
                 <div>• การจองนี้<strong>ไม่สามารถขอรับเงินคืนและแก้ไขไม่ได้</strong> หากไม่ไปเช็คอินตามกำหนด จะมีค่าธรรมเนียม 100% ของมูลค่าการจองทั้งหมด</div>
                 <div>• ต้องแสดง<strong>บัตรประจำตัวผู้จองที่มีรูปถ่าย</strong> (ชื่อตรงกับที่ใช้จอง) และใบยืนยันการจองเมื่อเช็คอิน</div>
@@ -939,7 +999,7 @@
             </div>
 
             <!-- รายละเอียดการชำระเงิน -->
-            <div style="background:#fefce8; border:1px solid #fef08a; padding:10px 12px; border-radius:8px; margin-bottom:10px; font-size:0.82rem;">
+            <div style="background:#fefce8; border:1px solid #fef08a; padding:10px 12px; border-radius:4px; margin-bottom:10px; font-size:0.82rem;">
                 <div style="font-weight:bold; color:#854d0e; margin-bottom:6px; border-bottom:1px solid #fef08a; padding-bottom:4px;"><span class="mi">credit_card</span> รายละเอียดการชำระเงิน</div>
                 <div style="display:flex; justify-content:space-between;"><span>ห้องพัก 1 ห้อง x 6 คืน</span><span>฿ 44,486.69</span></div>
                 <div style="display:flex; justify-content:space-between;"><span>ภาษีและค่าธรรมเนียม</span><span>฿ 9,342.48</span></div>
@@ -958,7 +1018,7 @@
             </details>
 
             <!-- ข้อมูลติดต่อที่พัก -->
-            <div style="font-size:0.8rem; color:var(--text-muted); background:#fafafa; border:1px solid var(--border); padding:8px 12px; border-radius:8px; margin-bottom:12px;">
+            <div style="font-size:0.8rem; color:var(--text-muted); background:#fafafa; border:1px solid var(--border); padding:8px 12px; border-radius:4px; margin-bottom:12px;">
                 <div style="font-weight:600; color:var(--text); margin-bottom:2px;"><span class="mi">call</span> หากมีคำถามใดๆ เกี่ยวกับที่พัก กรุณาติดต่อที่พักโดยตรง:</div>
                 <div><span class="mi">smartphone</span> โทร: <a href="tel:+81115529200" style="color:var(--accent); font-weight:bold; text-decoration:none;">+81115529200</a></div>
                 <div><span class="mi">mail</span> อีเมล: <a href="mailto:h-sapporosusukino@livemax.jp" style="color:var(--accent); text-decoration:none;">h-sapporosusukino@livemax.jp</a></div>
@@ -975,7 +1035,7 @@
             <h3 style="margin-top:0; color:#e11d48;"><span class="mi">flight</span> รายละเอียดเที่ยวบิน & ผู้เดินทาง</h3>
 
             <!-- เบอร์ติดต่อฉุกเฉิน -->
-            <div style="background:#fef2f2; border:1px solid #fecaca; padding:8px 12px; border-radius:8px; margin-bottom:12px; font-size:0.82rem;">
+            <div style="background:#fef2f2; border:1px solid #fecaca; padding:8px 12px; border-radius:4px; margin-bottom:12px; font-size:0.82rem;">
                 <div style="font-weight:bold; color:#991b1b; margin-bottom:2px;"><span class="mi">emergency</span> เบอร์ติดต่อฉุกเฉินผู้เดินทาง:</div>
                 <div><span class="mi">person</span> Somphop Limrudee: <a href="tel:+66886162454" style="color:#b91c1c; font-weight:bold; text-decoration:none;">+66 88 616 2454</a></div>
                 <div><span class="mi">person</span> Phimonphan Khaengkhan: <a href="tel:+66886242626" style="color:#b91c1c; font-weight:bold; text-decoration:none;">+66 88 624 2626</a></div>
@@ -1018,6 +1078,67 @@
                 <div style="font-weight:700;"><span class="mi">schedule</span> 11:55 (CTS) ➔ 18:05 (DMK Terminal 1) · 8h 10m Non-stop</div>
                 <div><span class="mi">person</span> Phimonphan Khaengkhan (Checked 20 kg + Carry-on 7 kg)</div>
             </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Car Rental Popup (Toyota Rent a Car) -->
+    <div id="carModal" class="modal-overlay" onclick="closeModalOnOutside(event, 'carModal')">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('carModal')"><span class="mi">close</span></button>
+            <h3 style="margin-top:0; color:var(--primary); font-size:1.15rem;"><span class="mi">car_rental</span> รถเช่า (Car Rental)</h3>
+
+            <strong style="font-size:1.05rem; color:var(--accent); display:block;">Toyota Rent a Car</strong>
+            <div style="font-size:0.85rem; color:var(--text-muted); font-weight:bold;">トヨタレンタカー</div>
+
+            <div class="jp-address-box">
+                สาขาปอปลาร์ สนามบินชิน-ชิโตเซะ (新千歳空港ポプラ店)<br>
+                758-137 Bibi, Chitose-shi, Hokkaido 066-0012<br>
+                (千歳市美々758-137)
+            </div>
+
+            <div style="font-size:0.82rem; margin-bottom:10px;">
+                <div><span class="mi">call</span> โทร: <a href="tel:+81123230100" style="color:var(--accent); font-weight:bold; text-decoration:none;">0123-23-0100</a></div>
+                <div><span class="mi">directions_car</span> รับรถและคืนรถที่สาขาเดียวกัน (สนามบินชิน-ชิโตเซะ)</div>
+            </div>
+
+            <details style="margin-bottom:12px;" open>
+                <summary style="cursor:pointer; font-weight:bold; font-size:0.85rem; color:var(--text-muted); padding:8px 12px; border:1px dashed #cbd5e1; border-radius:4px;"><span class="mi">receipt_long</span> รายละเอียดการจอง (กดเพื่อย่อ/ขยาย)</summary>
+                <div style="margin-top:10px;">
+                    <div style="background:#f1f5f9; padding:10px 12px; border-radius:4px; margin-bottom:10px; font-size:0.82rem;">
+                        <div style="font-weight:bold; color:var(--primary); margin-bottom:6px; border-bottom:1px solid #cbd5e1; padding-bottom:4px;"><span class="mi">push_pin</span> รายละเอียดการจอง</div>
+                        <div style="color:#e11d48; font-weight:bold; margin-bottom:2px;"><span class="mi">bookmark</span> หมายเลขการจอง: 99964122200</div>
+                        <div><strong>รับรถ (出発日時):</strong> 3 ก.พ. 2027 เวลา 12:00 น.</div>
+                        <div><strong>คืนรถ (返却日時):</strong> 9 ก.พ. 2027 เวลา 09:00 น.</div>
+                        <div><strong>จำนวนวัน:</strong> 6 วัน</div>
+                        <div><strong>รุ่นรถยนต์ (車両クラス):</strong> คลาส SUV2 — YARIS CROSS Hybrid</div>
+                    </div>
+
+                    <div style="background:#fefce8; border:1px solid #fef08a; padding:10px 12px; border-radius:4px; margin-bottom:10px; font-size:0.82rem;">
+                        <div style="font-weight:bold; color:#854d0e; margin-bottom:6px; border-bottom:1px solid #fef08a; padding-bottom:4px;"><span class="mi">credit_card</span> ค่าบริการ (ご利用料金)</div>
+                        <div style="display:flex; justify-content:space-between; font-weight:bold; color:var(--primary); font-size:0.9rem;">
+                            <span>ค่าบริการรวมทั้งหมด (รวมภาษี)</span>
+                            <span style="color:#16a34a;">¥ 110,220</span>
+                        </div>
+                    </div>
+
+                    <div style="background:#fef2f2; border:1px solid #fecaca; padding:10px 12px; border-radius:4px; font-size:0.8rem; color:#7f1d1d;">
+                        <div style="font-weight:bold; margin-bottom:4px;"><span class="mi">badge</span> สิ่งที่ต้องนำมาในตอนที่เช่ารถ</div>
+                        <div>• ใบขับขี่ที่สามารถขับในประเทศญี่ปุ่นได้</div>
+                        <div>• หนังสือเดินทาง (Passport)</div>
+                    </div>
+                </div>
+            </details>
+
+            <div style="font-size:0.8rem; color:var(--text-muted); background:#fafafa; border:1px solid var(--border); padding:8px 12px; border-radius:4px; margin-bottom:12px;">
+                <div style="font-weight:600; color:var(--text); margin-bottom:2px;"><span class="mi">support_agent</span> ศูนย์จองรถ Toyota Rent a Car:</div>
+                <div><span class="mi">smartphone</span> โทรฟรีในญี่ปุ่น: <a href="tel:08007000815" style="color:var(--accent); font-weight:bold; text-decoration:none;">0800-7000-815</a></div>
+                <div><span class="mi">phone_iphone</span> จากต่างประเทศ: <a href="tel:+81925770091" style="color:var(--accent); font-weight:bold; text-decoration:none;">+81-92-577-0091</a></div>
+                <div><span class="mi">mail</span> อีเมล: <a href="mailto:rc-request@toyotarentacar.jp" style="color:var(--accent); text-decoration:none;">rc-request@toyotarentacar.jp</a> <small>(สำหรับสอบถามเรื่องโซ่หิมะ และระบบบรรทุกสกี/สโนว์บอร์ดเท่านั้น)</small></div>
+                <div><span class="mi">schedule</span> เวลาให้บริการ: 8:00–20:00 น. ตามเวลาญี่ปุ่น (= เวลาไทย +2 ชม.) เปิดทุกวัน 365 วัน</div>
+            </div>
+
+            <a href="https://rent.toyota.co.jp/global_th/shop/route/1_0008.html" target="_blank" rel="noopener" class="map-btn-inline" style="width:100%; justify-content:center; padding:10px; font-size:0.88rem; margin-bottom:8px;"><span class="mi">storefront</span> ดูรายละเอียดสาขา (Poplar Shin-Chitose)</a>
+            <a href="https://maps.google.com/?q=Toyota+Rent+a+Car+Shin-Chitose+Airport+Poplar" target="_blank" class="map-btn-inline" style="width:100%; justify-content:center; padding:10px; font-size:0.88rem;"><span class="mi">location_on</span> เปิด Google Maps นำทางไปสาขา</a>
         </div>
     </div>
 
@@ -1069,6 +1190,7 @@
 
         var places = {
             airport: { icon: "flight", name: "New Chitose Airport (新千歳空港)", lat: 42.7752, lng: 141.6923 },
+            rental: { icon: "car_rental", name: "Toyota Rent a Car Poplar Shin-Chitose (トヨタレンタカー 新千歳空港ポプラ店)", lat: 42.7990, lng: 141.6980 },
             hotel: { icon: "hotel", name: "Hotel Livemax Susukino (ホテルリブマックス札幌すすきの)", lat: 43.0516, lng: 141.3508 },
             susukino: { icon: "location_city", name: "Susukino (すすきの)", lat: 43.0549, lng: 141.3535 },
             ganso: { icon: "ramen_dining", name: "Ganso Ramen Yokocho (元祖ラーメン横丁)", lat: 43.0553, lng: 141.3538 },
@@ -1095,13 +1217,13 @@
         };
 
         // Plan items in on-page order; the index gives each item its No.
-        var planOrder = ['dmk', 'airport', 'hotel', 'susukino', 'ganso',
+        var planOrder = ['dmk', 'airport', 'rental', 'hotel', 'susukino', 'ganso',
             'zoo', 'odori', 'tvtower', 'hachikyo',
             'buddha', 'nijo', 'ichigen',
             'biei', 'shirahige', 'bluepond', 'ningle',
             'takino', 'moiwa', 'hanamaru', 'mil', 'kani',
             'tanuki', 'milkmura', 'jingisukan',
-            'airport', 'dmk'];
+            'airport', 'rental', 'dmk'];
 
         window.preloadedPhotos = [];
         document.querySelectorAll('.place-block').forEach(function (pb, i) {
@@ -1112,7 +1234,7 @@
             header.insertBefore(badge, header.firstChild);
 
             var key = planOrder[i];
-            if (key !== 'airport' && key !== 'dmk') {
+            if (key !== 'airport' && key !== 'dmk' && key !== 'rental') {
                 var photos = document.createElement('div');
                 photos.className = 'place-photos';
                 for (var n = 1; n <= 3; n++) {
@@ -1143,13 +1265,13 @@
 
         // One line per day, following the order of the daily plan
         var dayRoutes = [
-            { day: 1, color: '#2563eb', stops: ['dmk', 'airport', 'hotel', 'susukino', 'ganso'] },
+            { day: 1, color: '#2563eb', stops: ['dmk', 'airport', 'rental', 'hotel', 'susukino', 'ganso'] },
             { day: 2, color: '#dc2626', stops: ['hotel', 'zoo', 'odori', 'tvtower', 'hachikyo'] },
             { day: 3, color: '#16a34a', stops: ['hotel', 'buddha', 'nijo', 'ichigen'] },
             { day: 4, color: '#d97706', stops: ['hotel', 'biei', 'shirahige', 'bluepond', 'ningle'] },
             { day: 5, color: '#9333ea', stops: ['hotel', 'takino', 'moiwa', 'hanamaru', 'mil', 'kani'] },
             { day: 6, color: '#0891b2', stops: ['hotel', 'tanuki', 'milkmura', 'jingisukan'] },
-            { day: 7, color: '#db2777', stops: ['hotel', 'airport', 'dmk'] }
+            { day: 7, color: '#db2777', stops: ['hotel', 'rental', 'airport', 'dmk'] }
         ];
         dayRoutes.forEach(function (r) {
             var pts = r.stops.map(function (k) { return [places[k].lat, places[k].lng]; });
@@ -1158,24 +1280,37 @@
                 .bindTooltip('DAY ' + r.day, { sticky: true });
         });
 
-        // Collapsed-card state: cookie (1 year), localStorage fallback because Chrome drops cookies on file://
+        // Collapsed-card state: kept in localStorage as { cardKey: 1 } so it survives reloads and knows no
+        // fixed card order (keys are hashed from the card heading, so inserting cards does not shift them).
+        // The cookie mirrors the same value for contexts where localStorage is blocked.
         var CARD_KEY = 'cardCollapsed';
-        function loadCollapsed() {
-            var m = document.cookie.match(new RegExp('(?:^|; )' + CARD_KEY + '=([^;]*)'));
-            var raw = m ? decodeURIComponent(m[1]) : '';
-            if (!raw) { try { raw = localStorage.getItem(CARD_KEY) || ''; } catch (e) {} }
-            return raw ? raw.split(',') : [];
+        function cardKey(s) {
+            var h = 5381;
+            for (var i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0;
+            return 'c' + h.toString(36);
         }
-        function saveCollapsed(list) {
-            var v = list.join(',');
-            document.cookie = CARD_KEY + '=' + encodeURIComponent(v) + '; max-age=31536000; path=/; SameSite=Lax';
+        function readCardState() {
+            var raw = '';
+            try { raw = localStorage.getItem(CARD_KEY) || ''; } catch (e) {}
+            if (!raw) {
+                var m = document.cookie.match(new RegExp('(?:^|; )' + CARD_KEY + '=([^;]*)'));
+                raw = m ? decodeURIComponent(m[1]) : '';
+            }
+            try {
+                var o = JSON.parse(raw);
+                if (o && typeof o === 'object' && !Array.isArray(o)) return o;
+            } catch (e) {}
+            return {};
+        }
+        function writeCardState() {
+            var v = JSON.stringify(cardState);
             try { localStorage.setItem(CARD_KEY, v); } catch (e) {}
+            document.cookie = CARD_KEY + '=' + encodeURIComponent(v) + '; max-age=31536000; path=/; SameSite=Lax';
         }
-        var collapsedIds = loadCollapsed();
+        var cardState = readCardState();
 
         // Collapsible cards: add a toggle icon and a one-line summary to every card
-        document.querySelectorAll('.place-block, .minimal-card').forEach(function (card, index) {
-            var id = String(index);
+        document.querySelectorAll('.place-block, .minimal-card').forEach(function (card) {
             var icon, text, no = '';
             if (card.classList.contains('place-block')) {
                 var h = card.querySelector('.place-header').cloneNode(true);
@@ -1192,6 +1327,8 @@
                 var nm = card.querySelector('.restaurant-name'), jp = card.querySelector('.restaurant-jp');
                 text = [nm && nm.textContent.trim(), jp && jp.textContent.trim()].filter(Boolean).join(' \u00b7 ');
             }
+
+            var cid = cardKey(text);
 
             var summary = document.createElement('div');
             summary.className = 'card-summary';
@@ -1228,18 +1365,19 @@
             function toggle() {
                 var collapsed = !card.classList.contains('is-collapsed');
                 apply(collapsed);
-                collapsedIds = collapsedIds.filter(function (x) { return x !== id; });
-                if (collapsed) collapsedIds.push(id);
-                saveCollapsed(collapsedIds);
+                if (collapsed) cardState[cid] = 1;
+                else delete cardState[cid];
+                writeCardState();
             }
             btn.addEventListener('click', toggle);
             summary.addEventListener('click', toggle);
-            if (collapsedIds.indexOf(id) !== -1) apply(true);
+            if (cardState[cid]) apply(true);
         });
 
         // Modal Handlers
         function openHotelModal() { document.getElementById('hotelModal').style.display = 'flex'; }
         function openFlightModal() { document.getElementById('flightModal').style.display = 'flex'; }
+        function openCarModal() { document.getElementById('carModal').style.display = 'flex'; }
         function closeModal(id) { document.getElementById(id).style.display = 'none'; }
         function closeModalOnOutside(e, id) { if (e.target.id === id) closeModal(id); }
 
