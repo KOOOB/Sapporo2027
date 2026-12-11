@@ -321,6 +321,52 @@
             font-size: 0.75rem;
             border: 1px solid #bfdbfe;
         }
+        /* "Been there" check beside the map link: tapping it turns the whole card green */
+        .place-check {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            /* same height as the map link: 0.75rem text at line-height 1.6 + 1px padding + 1px border */
+            height: calc(1.2rem + 4px);
+            padding: 0;
+            cursor: pointer;
+            color: #94a3b8;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 2px;
+            user-select: none;
+        }
+        .place-check[aria-checked="true"] {
+            color: #16a34a;
+            background: #dcfce7;
+            border-color: #86efac;
+        }
+        .place-block.is-visited {
+            background: #f0fdf4;
+            border-color: #86efac;
+        }
+        /* Optional side trips: same look as plan cards but outside the numbered daily plan */
+        .option-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-left: 3px solid #0ea5e9;
+            border-radius: 4px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+        }
+        .option-card:last-child { margin-bottom: 0; }
+        .option-note {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        .option-card .place-photos { margin: 8px 0 0; }
+        .option-card.is-visited {
+            background: #f0fdf4;
+            border-color: #86efac;
+            border-left-color: #16a34a;
+        }
         .dist-badge {
             font-size: 0.72rem;
             color: #0369a1;
@@ -515,6 +561,7 @@
             <button class="nav-link" onclick="openHotelModal()"><span class="mi">hotel</span> ที่พัก</button>
             <button class="nav-link" onclick="openFlightModal()"><span class="mi">flight</span> เที่ยวบิน</button>
             <button class="nav-link" onclick="openCarModal()"><span class="mi">car_rental</span> รถเช่า</button>
+            <button class="nav-link" onclick="openOptionsModal()"><span class="mi">landscape</span> ตัวเลือก</button>
         </div>
     </div>
 
@@ -953,6 +1000,13 @@
             </div>
         </div>
 
+        <!-- 4. Offline storage -->
+        <div class="section-title"><span class="mi">cloud_off</span> ใช้งานแบบออฟไลน์</div>
+        <div style="background:white; border:1px solid var(--border); border-radius:4px; padding:12px;">
+            <div id="offlineStatus" style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">กำลังตรวจสอบ...</div>
+            <button type="button" id="warmCacheBtn" class="map-btn-inline" style="border:0; cursor:pointer; font-family:inherit;"><span class="mi">download_for_offline</span> ดาวน์โหลดข้อมูลทั้งหมดเก็บไว้ในเครื่อง</button>
+        </div>
+
     </div>
 
     <!-- Modal 1: Details Hotel Popup -->
@@ -1142,6 +1196,104 @@
         </div>
     </div>
 
+    <!-- Modal 4: Optional scenic side trips -->
+    <div id="optionsModal" class="modal-overlay" onclick="closeModalOnOutside(event, 'optionsModal')">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('optionsModal')"><span class="mi">close</span></button>
+            <h3 style="margin-top:0; padding-right:32px; color:var(--primary); font-size:1.05rem;"><span class="mi">landscape</span> ตัวเลือกเสริม: ธรรมชาติ &amp; วิวสวย</h3>
+            
+            <div class="option-card">
+                <div class="place-header"><span class="mi">water</span> ทะเลสาบชิโคทสึ &amp; เทศกาลน้ำแข็ง <span class="jp-name">(支笏湖 氷濤まつり)</span> <a href="https://maps.google.com/?q=Lake+Shikotsu" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~1 ชม.</span></div>
+                <div class="option-note">ทะเลสาบน้ำใสที่สุดของญี่ปุ่น อยู่ใกล้สนามบินชิน-ชิโตเซะที่สุด เหมาะแทรกช่วงบ่ายของ Day 3 หรือ Day 6 — เทศกาลน้ำแข็ง (氷濤まつり) มักจัดช่วงต้น–กลาง ก.พ. ควรเช็กวันจริงอีกครั้ง</div>
+                <div class="place-photos">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A2014%EF%BC%88Lake_Shikotsu_Ice_Festival_2014%EF%BC%89_-_panoramio_%281%29.jpg/500px-%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A2014%EF%BC%88Lake_Shikotsu_Ice_Festival_2014%EF%BC%89_-_panoramio_%281%29.jpg" alt="ทะเลสาบชิโคทสึ (支笏湖)" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A%EF%BC%88Lake_Shikotsu_Ice_Festival%EF%BC%89_-_panoramio_%283%29.jpg/500px-%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A%EF%BC%88Lake_Shikotsu_Ice_Festival%EF%BC%89_-_panoramio_%283%29.jpg" alt="ทะเลสาบชิโคทสึ (支笏湖)" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A%EF%BC%88Lake_Shikotsu_Ice_Festival%EF%BC%89_-_panoramio_%285%29.jpg/500px-%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A%EF%BC%88Lake_Shikotsu_Ice_Festival%EF%BC%89_-_panoramio_%285%29.jpg" alt="ทะเลสาบชิโคทสึ (支笏湖)" loading="lazy">
+                </div>
+            </div>
+
+            <div class="option-card">
+                <div class="place-header"><span class="mi">hot_tub</span> หุบเขาหิมะ เมืองน้ำพุร้อนโจซังเก <span class="jp-name">(定山渓温泉)</span> <a href="https://maps.google.com/?q=Jozankei+Onsen" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~50 นาที</span></div>
+                <div class="option-note">หุบเขาหิมะสองข้างทาง + แช่น้ำพุร้อนกลางหิมะ ใกล้เมืองที่สุด มีงานโคมไฟหิมะ (雪灯路) ช่วงต้น ก.พ. และมีน้ำตก Shiraiwa อีกจุดถ่ายรูปสวย</div>
+                <div class="place-photos">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Jozankei_Onsen%2C_Sapporo%2C_Hokkaido_Prefecture%3B_January_2018_%2815%29.jpg/500px-Jozankei_Onsen%2C_Sapporo%2C_Hokkaido_Prefecture%3B_January_2018_%2815%29.jpg" alt="โจซังเกะ (定山渓温泉)" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Jozankei_Spa._%2839545815662%29.jpg/500px-Jozankei_Spa._%2839545815662%29.jpg" alt="โจซังเกะ (定山渓温泉)" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/TsukimiBashi2004-12.jpg/500px-TsukimiBashi2004-12.jpg" alt="โจซังเกะ (定山渓温泉)" loading="lazy">
+                </div>
+            </div>
+
+            <div class="option-card">
+                <div class="place-header"><span class="mi">park</span> สวนโมเอเรนุมะ <span class="jp-name">(モエレ沼公園)</span> <a href="https://maps.google.com/?q=Moerenuma+Park+Sapporo" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~25 นาที</span></div>
+                <div class="option-note">สวนที่ออกแบบโดย ISAMU NOGUCHI — เนินเขาขาวกับพีระมิดกระจกตัดกับท้องฟ้า ถ่ายรูปสวยและใกล้ตัวเมือง ใช้เวลาแค่ครึ่งวันเช้า</div>
+                <div class="place-photos">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Glass_pyramid_in_Moerenuma_Park_202607a.jpg/500px-Glass_pyramid_in_Moerenuma_Park_202607a.jpg" alt="สวนโมเอเรนุมะ (モエレ沼公園)" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Playmountain_in_Moerenuma_Park_202607.jpg/500px-Playmountain_in_Moerenuma_Park_202607.jpg" alt="สวนโมเอเรนุมะ (モエレ沼公園)" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Glass_pyramid_in_Moerenuma_Park_202607b.jpg/500px-Glass_pyramid_in_Moerenuma_Park_202607b.jpg" alt="สวนโมเอเรนุมะ (モエレ沼公園)" loading="lazy">
+                </div>
+            </div>
+
+            <div class="option-card">
+                <div class="place-header"><span class="mi">landscape</span> จุดชมวิวเนินแกะฮิสึจิโอคะ <span class="jp-name">(羊ヶ丘展望台)</span> <a href="https://maps.google.com/?q=Hitsujigaoka+Observation+Hill" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~25 นาที</span></div>
+                <div class="option-note">ทุ่งหิมะโล่งกว้างมองเห็นตัวเมืองซัปโปโรทั้งเมือง เหมาะช่วงเช้าหรือบ่ายที่ฟ้าใส ไม่ไกลจากตัวเมือง</div>
+                <div class="place-photos">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Hitsujigaoka-sheep.jpg" alt="เนินฮิสึจิโอคะ (羊ヶ丘展望台)" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Sapporo_Hitsujigaoka_Observatiton_Hill_%28184517387%29.jpeg/500px-Sapporo_Hitsujigaoka_Observatiton_Hill_%28184517387%29.jpeg" alt="เนินฮิสึจิโอคะ (羊ヶ丘展望台)" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Sapporo_Hitsujigaoka_Observatiton_Hill_%28184517395%29.jpeg/500px-Sapporo_Hitsujigaoka_Observatiton_Hill_%28184517395%29.jpeg" alt="เนินฮิสึจิโอคะ (羊ヶ丘展望台)" loading="lazy">
+                </div>
+            </div>
+
+            <div class="option-card">
+                <div class="place-header"><span class="mi">volcano</span> หุบเขานรก เมืองน้ำพุร้อนโนโบริเบสึ <span class="jp-name">(登別地獄谷)</span> <a href="https://maps.google.com/?q=Noboribetsu+Jigokudani" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~1 ชม. 40 น.</span></div>
+                <div class="option-note">หุบเขาปล่องภูเขาไฟที่พ่นไอร้อนตลอดทั้งปี ตัดกับหิมะขาวได้ภาพแปลกตาสวย แวะแช่ออนเซ็นต่อได้ — ไกล ควรใช้ครึ่งวันถึงหนึ่งวัน</div>
+                <div class="place-photos">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Jigokudani_%28Hell_Valley%29%2C_Noboribetsu_Onsen%2C_Hokkaido%2C_April_2023_08.jpg/500px-Jigokudani_%28Hell_Valley%29%2C_Noboribetsu_Onsen%2C_Hokkaido%2C_April_2023_08.jpg" alt="โนโบริเบสึ (登別地獄谷)" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Jigokudani_%28Hell_Valley%29%2C_Noboribetsu_Onsen%2C_Hokkaido%2C_April_2023_09.jpg/500px-Jigokudani_%28Hell_Valley%29%2C_Noboribetsu_Onsen%2C_Hokkaido%2C_April_2023_09.jpg" alt="โนโบริเบสึ (登別地獄谷)" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Jigokudani_%28Hell_Valley%29%2C_Noboribetsu_Onsen%2C_Hokkaido%2C_April_2023_14.jpg/500px-Jigokudani_%28Hell_Valley%29%2C_Noboribetsu_Onsen%2C_Hokkaido%2C_April_2023_14.jpg" alt="โนโบริเบสึ (登別地獄谷)" loading="lazy">
+                </div>
+            </div>
+
+            <div class="option-card">
+                <div class="place-header"><span class="mi">cell_tower</span> กระเช้าภูเขาหมาน้ำ เมืองโอตารุ <span class="jp-name">(小樽天狗山ロープウェイ)</span> <a href="https://maps.google.com/?q=Otaru+Tenguyama+Ropeway" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~50 นาที</span></div>
+                <div class="option-note">ขึ้นกระเช้าไปยอดเขา มองลงมาเห็นเมืองท่าเรือโอตารุจมอยู่ในหิมะ (วิวกลางคืนสวยมาก) ต่อด้วยเดินคลองโอตารุได้</div>
+                <div class="place-photos">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Otaru-Tenguyama_20220625.jpg/500px-Otaru-Tenguyama_20220625.jpg" alt="เทนกุยามะ โอตารุ (天狗山)" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Otaru-Tenguyama_20220625_P3.jpg/500px-Otaru-Tenguyama_20220625_P3.jpg" alt="เทนกุยามะ โอตารุ (天狗山)" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Otaru_Tengu-yama_ski_resort_View.JPG/500px-Otaru_Tengu-yama_ski_resort_View.JPG" alt="เทนกุยามะ โอตารุ (天狗山)" loading="lazy">
+                </div>
+            </div>
+
+            <div class="option-card">
+                <div class="place-header"><span class="mi">downhill_skiing</span> หมู่นิเซโก วิวภูเขาไฟโยเทย์ <span class="jp-name">(ニセコ グラン・ヒラフ)</span> <a href="https://maps.google.com/?q=Niseko+Grand+Hirafu" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~2 ชม.</span></div>
+                <div class="option-note">ภูเขาไฟโยเทย์ลูกเดียวโดด ๆ ฉากคลาสสิกของฮอกไกโด เห็นจากหมู่บ้านสกีนิเซโก เดินเล่น/ถ่ายรูปหรือจะลองสกีก็ได้ แต่ไกลไป-กลับวันเดียวจะเหนื่อย</div>
+                <div class="place-photos">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/2010-02.mt_yotei.jpg/500px-2010-02.mt_yotei.jpg" alt="นิเซโก (ニセコ)" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Mount_Y%C5%8Dtei_and_Mount_Niseko-Annupuri.jpg/500px-Mount_Y%C5%8Dtei_and_Mount_Niseko-Annupuri.jpg" alt="นิเซโก (ニセコ)" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Mount_Y%C5%8Dtei_from_Niseko_Annupuri_%2833253188670%29.jpg/500px-Mount_Y%C5%8Dtei_from_Niseko_Annupuri_%2833253188670%29.jpg" alt="นิเซโก (ニセコ)" loading="lazy">
+                </div>
+            </div>
+
+            <div class="option-card">
+                <div class="place-header"><span class="mi">water</span> ทะเลสาบโทยะ &amp; ภูเขาไฟโชวะชินซัง <span class="jp-name">(洞爺湖・昭和新山)</span> <a href="https://maps.google.com/?q=Lake+Toya" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~2 ชม.</span></div>
+                <div class="option-note">ทะเลสาบกลางปล่องภูเขาไฟขนาดใหญ่ วิวหิมะรอบทะเลสาบ + ขึ้นกระเช้าอุสุซังดูปล่องภูเขาไฟ เหมาะถ้าอยากไปทางเดียวกับโนโบริเบสึ</div>
+                <div class="place-photos">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/130922_Lake_Toya_Toyako_Hokkaido_Japan03s3.jpg/500px-130922_Lake_Toya_Toyako_Hokkaido_Japan03s3.jpg" alt="ทะเลสาบโทยะ (洞爺湖)" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Lake_Toya_20140807.jpg/500px-Lake_Toya_20140807.jpg" alt="ทะเลสาบโทยะ (洞爺湖)" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Toya-ko_by_trengarasu_in_Hokkaido.jpg/500px-Toya-ko_by_trengarasu_in_Hokkaido.jpg" alt="ทะเลสาบโทยะ (洞爺湖)" loading="lazy">
+                </div>
+            </div>
+
+            <div class="option-card">
+                <div class="place-header"><span class="mi">pets</span> สวนสัตว์อาซาฮิยามะ (เพนกวินเดินกลางหิมะ) <span class="jp-name">(旭山動物園)</span> <a href="https://maps.google.com/?q=Asahiyama+Zoo" target="_blank" class="map-link"><span class="mi">location_on</span> Google Maps</a> <span class="dist-badge">~2 ชม. 20 น.</span></div>
+                <div class="option-note">ไฮไลต์ฤดูหนาวคือขบวนเพนกวินเดินเล่นกลางหิมะ (เปิดช่วงฤดูหนาวประมาณ 10:30-15:30) ไกลแต่ไป-กลับได้ในวันเดียว ต้องออกเช้ามาก</div>
+                <div class="place-photos">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Asahiyama_zoo_Penguin.jpg/500px-Asahiyama_zoo_Penguin.jpg" alt="สวนสัตว์อาซาฮิยามะ (旭山動物園)" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Asahiyama_zoo_Penguin_01.jpg/500px-Asahiyama_zoo_Penguin_01.jpg" alt="สวนสัตว์อาซาฮิยามะ (旭山動物園)" loading="lazy">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Gentoo_Penguin_in_Asahiyama_Zoo.JPG/500px-Gentoo_Penguin_in_Asahiyama_Zoo.JPG" alt="สวนสัตว์อาซาฮิยามะ (旭山動物園)" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Leaflet JS Map Script -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
@@ -1213,7 +1365,17 @@
             tanuki: { icon: "shopping_bag", name: "Tanukikoji (狸小路商店街)", lat: 43.0568, lng: 141.3523 },
             milkmura: { icon: "local_drink", name: "Milk Mura (ミルク村)", lat: 43.0551, lng: 141.3540 },
             jingisukan: { icon: "kebab_dining", name: "Susukino Jingisukan (すすきの ジンギスカン)", lat: 43.0535, lng: 141.3530 },
-            dmk: { icon: "flight_land", name: "Don Mueang Airport (DMK)", lat: 13.9126, lng: 100.6067 }
+            dmk: { icon: "flight_land", name: "Don Mueang Airport (DMK)", lat: 13.9126, lng: 100.6067 },
+            // optional side trips (no plan number)
+            shikotsu: { icon: "water", name: "Lake Shikotsu (支笏湖)", lat: 42.7710, lng: 141.3365 },
+            jozankei: { icon: "hot_tub", name: "Jozankei Onsen (定山渓温泉)", lat: 42.9660, lng: 141.1370 },
+            moerenuma: { icon: "park", name: "Moerenuma Park (モエレ沼公園)", lat: 43.1252, lng: 141.4249 },
+            hitsujigaoka: { icon: "landscape", name: "Hitsujigaoka Hill (羊ヶ丘展望台)", lat: 42.9997, lng: 141.4155 },
+            noboribetsu: { icon: "volcano", name: "Noboribetsu Jigokudani (登別地獄谷)", lat: 42.4960, lng: 141.1470 },
+            tenguyama: { icon: "cell_tower", name: "Otaru Tenguyama (小樽天狗山)", lat: 43.1800, lng: 141.0060 },
+            niseko: { icon: "downhill_skiing", name: "Niseko Grand Hirafu (ニセコ)", lat: 42.8610, lng: 140.7010 },
+            toya: { icon: "water", name: "Lake Toya (洞爺湖)", lat: 42.5690, lng: 140.8040 },
+            asahiyama: { icon: "pets", name: "Asahiyama Zoo (旭山動物園)", lat: 43.7685, lng: 142.4800 }
         };
 
         // Plan items in on-page order; the index gives each item its No.
@@ -1256,6 +1418,13 @@
             var p = places[k];
             var nos = [];
             planOrder.forEach(function (key, i) { if (key === k) nos.push(i + 1); });
+            if (!nos.length) {
+                // optional side trip: plain dot, it has no number in the daily plan
+                L.circleMarker([p.lat, p.lng], { radius: 5, color: '#0ea5e9', weight: 2, fillColor: '#ffffff', fillOpacity: 1 })
+                    .addTo(map)
+                    .bindPopup('<b>' + p.name + '</b><br><span class="mi">' + p.icon + '</span> ตัวเลือกเสริม');
+                return;
+            }
             var label = nos.join(',');
             var icon = L.divIcon({ className: 'no-marker', html: '<span>' + label + '</span>', iconSize: [0, 0] });
             L.marker([p.lat, p.lng], { icon: icon })
@@ -1289,32 +1458,27 @@
             for (var i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0;
             return 'c' + h.toString(36);
         }
-        function readCardState() {
+        // All view state lives in localStorage; values are serialised because localStorage holds strings only
+        function readState(key) {
             var raw = '';
-            try { raw = localStorage.getItem(CARD_KEY) || ''; } catch (e) {}
-            if (!raw) {
-                var m = document.cookie.match(new RegExp('(?:^|; )' + CARD_KEY + '=([^;]*)'));
-                raw = m ? decodeURIComponent(m[1]) : '';
-            }
+            try { raw = localStorage.getItem(key) || ''; } catch (e) {}
             try {
                 var o = JSON.parse(raw);
                 if (o && typeof o === 'object' && !Array.isArray(o)) return o;
             } catch (e) {}
             return {};
         }
-        function writeCardState() {
-            var v = JSON.stringify(cardState);
-            try { localStorage.setItem(CARD_KEY, v); } catch (e) {}
-            document.cookie = CARD_KEY + '=' + encodeURIComponent(v) + '; max-age=31536000; path=/; SameSite=Lax';
+        function writeState(key, value) {
+            try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
         }
-        var cardState = readCardState();
+        var cardState = readState(CARD_KEY);
 
         // Collapsible cards: add a toggle icon and a one-line summary to every card
         document.querySelectorAll('.place-block, .minimal-card').forEach(function (card) {
             var icon, text, no = '';
             if (card.classList.contains('place-block')) {
                 var h = card.querySelector('.place-header').cloneNode(true);
-                h.querySelectorAll('.map-link, .dist-badge').forEach(function (n) { n.remove(); });
+                h.querySelectorAll('.map-link, .dist-badge, .place-check').forEach(function (n) { n.remove(); });
                 var nb = h.querySelector('.no-badge');
                 if (nb) { no = nb.textContent; nb.remove(); }
                 var ic = h.querySelector('.mi');
@@ -1367,17 +1531,95 @@
                 apply(collapsed);
                 if (collapsed) cardState[cid] = 1;
                 else delete cardState[cid];
-                writeCardState();
+                writeState(CARD_KEY, cardState);
             }
             btn.addEventListener('click', toggle);
             summary.addEventListener('click', toggle);
             if (cardState[cid]) apply(true);
         });
 
+        // "Been there" marks: a check next to each map link turns the whole card green when tapped
+        var VISITED_KEY = 'visitedPlaces';
+        var visited = readState(VISITED_KEY);
+        document.querySelectorAll('.map-link').forEach(function (link) {
+            var card = link.closest('.place-block') || link.closest('.option-card');
+            // Key each mark by the card heading (not the maps URL) so blocks sharing a place stay independent
+            var sig = link.getAttribute('href') || link.textContent;
+            var head = card && card.querySelector('.place-header');
+            if (head) {
+                var clone = head.cloneNode(true);
+                clone.querySelectorAll('.map-link, .dist-badge, .place-check, .no-badge, .mi').forEach(function (n) { n.remove(); });
+                sig = clone.textContent.replace(/\s+/g, ' ').trim();
+            }
+            var vid = cardKey(sig);
+            var check = document.createElement('span');
+            check.className = 'place-check mi';
+            check.setAttribute('role', 'checkbox');
+            check.setAttribute('tabindex', '0');
+            link.parentNode.insertBefore(check, link.nextSibling);
+
+            function paint(on) {
+                if (card) card.classList.toggle('is-visited', on);
+                check.textContent = on ? 'check_circle' : 'radio_button_unchecked';
+                check.setAttribute('aria-checked', String(on));
+                check.setAttribute('aria-label', on ? 'ไปมาแล้ว (แตะเพื่อยกเลิก)' : 'ยังไม่ได้ไป (แตะเพื่อทำเครื่องหมายว่าไปแล้ว)');
+                check.setAttribute('title', check.getAttribute('aria-label'));
+            }
+            function toggle() {
+                if (visited[vid]) delete visited[vid];
+                else visited[vid] = 1;
+                paint(!!visited[vid]);
+                writeState(VISITED_KEY, visited);
+            }
+            check.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                toggle();
+            });
+            check.addEventListener('keydown', function (e) {
+                if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); }
+            });
+            paint(!!visited[vid]);
+        });
+
+        // Offline: the service worker stores every asset (page, PDFs, photos, Leaflet, fonts) in the
+        // browser cache on first load; app state lives in localStorage. Both survive without a network.
+        (function () {
+            var statusEl = document.getElementById('offlineStatus');
+            var btn = document.getElementById('warmCacheBtn');
+            var sw = navigator.serviceWorker;
+            function setStatus(text, color) {
+                if (!statusEl) return;
+                statusEl.textContent = text;
+                statusEl.style.color = color || 'var(--text-muted)';
+            }
+            if (!sw || location.protocol === 'file:') {
+                setStatus('หน้านี้เปิดจากไฟล์ในเครื่องอยู่แล้ว ทุกอย่างจึงใช้งานได้โดยไม่ต้องต่อเน็ต', '#16a34a');
+                if (btn) btn.style.display = 'none';
+                return;
+            }
+            function warm() {
+                if (!sw.controller) { setStatus('ยังไม่พร้อม: ต่อเน็ตแล้วโหลดหน้านี้อีกครั้งหนึ่ง', '#b45309'); return; }
+                setStatus('กำลังดาวน์โหลดข้อมูลทั้งหมด...');
+                sw.controller.postMessage({ type: 'warm-cache' });
+            }
+            sw.addEventListener('message', function (e) {
+                var d = e.data || {};
+                if (d.type === 'warm-done') setStatus('เก็บไว้ในเครื่องครบแล้ว (' + d.count + ' ไฟล์) ใช้งานได้แม้ไม่มีเน็ต', '#16a34a');
+                else if (d.type === 'warm-error') setStatus('ดาวน์โหลดไม่สำเร็จ ลองต่อเน็ตแล้วกดใหม่', '#e11d48');
+            });
+            if (btn) btn.addEventListener('click', warm);
+            // First visit: the worker takes control on its own install, then we warm the cache
+            sw.addEventListener('controllerchange', function () { setStatus('พร้อมใช้งานออฟไลน์'); warm(); });
+            if (sw.controller) { setStatus('พร้อมใช้งานออฟไลน์'); warm(); }
+            else setStatus('รอติดตั้งตัวช่วยออฟไลน์... ต้องต่อเน็ตหนึ่งครั้งก่อน');
+        })();
+
         // Modal Handlers
         function openHotelModal() { document.getElementById('hotelModal').style.display = 'flex'; }
         function openFlightModal() { document.getElementById('flightModal').style.display = 'flex'; }
         function openCarModal() { document.getElementById('carModal').style.display = 'flex'; }
+        function openOptionsModal() { document.getElementById('optionsModal').style.display = 'flex'; }
         function closeModal(id) { document.getElementById(id).style.display = 'none'; }
         function closeModalOnOutside(e, id) { if (e.target.id === id) closeModal(id); }
 
