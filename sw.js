@@ -1,10 +1,10 @@
-const CACHE = 'sapporo2027-v18'; // bump when photos, PDFs or index.html change
+const CACHE = 'sapporo2027-v19'; // bump when photos, PDFs or index.html change
 const TILES = 'sapporo2027-tiles';
 const TILE_LIMIT = 400;
 
 const KEYS = ['hotel', 'susukino', 'ganso', 'zoo', 'odori', 'tvtower', 'hachikyo', 'buddha', 'nijo', 'ichigen',
   'biei', 'shirahige', 'bluepond', 'ningle', 'takino', 'moiwa', 'hanamaru', 'mil', 'tanuki', 'milkmura',
-  'jingisukan', 'kani'];
+  'jingisukan', 'kani', 'shikotsu', 'sapporobeer', 'hokkaidomilk', 'soupcurry', 'jogai', 'tanukiya', 'sweets'];
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const PDFS = ['Confirmation_for_Booking_ID_%23_2045501999.pdf', 'GBBU5M-00-XJ620-Phimonphan.pdf',
   'GBBU5M-01-XJ621-Phimonphan.pdf', 'MD3HWZ-01-XJ621-Somphop.pdf', 'MFK4MD-00-XJ620-Somphop,%20Kham.pdf'].map(f => 'docs/' + f);
@@ -38,9 +38,6 @@ const REMOTE = [
   'https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?auto=format&fit=crop&w=800&q=80',
   'https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=800&q=80',
   // optional side trips (Wikimedia Commons thumbnails)
-  'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A2014%EF%BC%88Lake_Shikotsu_Ice_Festival_2014%EF%BC%89_-_panoramio_%281%29.jpg/500px-%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A2014%EF%BC%88Lake_Shikotsu_Ice_Festival_2014%EF%BC%89_-_panoramio_%281%29.jpg',
-  'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A%EF%BC%88Lake_Shikotsu_Ice_Festival%EF%BC%89_-_panoramio_%283%29.jpg/500px-%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A%EF%BC%88Lake_Shikotsu_Ice_Festival%EF%BC%89_-_panoramio_%283%29.jpg',
-  'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A%EF%BC%88Lake_Shikotsu_Ice_Festival%EF%BC%89_-_panoramio_%285%29.jpg/500px-%E5%8D%83%E6%AD%B3%E3%83%BB%E6%94%AF%E7%AC%8F%E6%B9%96%E6%B0%B7%E6%BF%A4%E3%81%BE%E3%81%A4%E3%82%8A%EF%BC%88Lake_Shikotsu_Ice_Festival%EF%BC%89_-_panoramio_%285%29.jpg',
   'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Jozankei_Onsen%2C_Sapporo%2C_Hokkaido_Prefecture%3B_January_2018_%2815%29.jpg/500px-Jozankei_Onsen%2C_Sapporo%2C_Hokkaido_Prefecture%3B_January_2018_%2815%29.jpg',
   'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Jozankei_Spa._%2839545815662%29.jpg/500px-Jozankei_Spa._%2839545815662%29.jpg',
   'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/TsukimiBashi2004-12.jpg/500px-TsukimiBashi2004-12.jpg',
