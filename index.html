@@ -375,6 +375,48 @@
             border-radius: 2px;
             font-weight: 600;
         }
+        /* Category badges: food vs sightseeing vs travel/stay */
+        .cat-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 1px 7px;
+            border-radius: 999px;
+            border: 1px solid;
+            white-space: nowrap;
+        }
+        .cat-badge .mi { font-size: 0.95rem; }
+        .cat-food { color: #b45309; background: #fffbeb; border-color: #fde68a; }
+        .cat-place { color: #0f766e; background: #f0fdfa; border-color: #99f6e4; }
+        .cat-travel { color: #475569; background: #f1f5f9; border-color: #cbd5e1; }
+        .cat-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .cat-filter button {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            border: 1px solid var(--border);
+            background: #fff;
+            border-radius: 999px;
+            padding: 4px 11px;
+            font-size: 0.76rem;
+            font-family: inherit;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+        .cat-filter button .mi { font-size: 1rem; }
+        .cat-filter button.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+        .cat-hide { display: none !important; }
         .transport-info {
             font-size: 0.8rem;
             color: #92400e;
@@ -591,6 +633,12 @@
         <div class="section-title"><span class="mi">calendar_month</span> แผนเที่ยวประจำวัน (3-9 กุมภาพันธ์ 2027)</div>
 
         <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 14px;">
+            <div class="cat-filter" id="catFilter">
+                <button type="button" class="active" data-filter="all"><span class="mi">apps</span> ทั้งหมด</button>
+                <button type="button" data-filter="place"><span class="mi">photo_camera</span> ที่เที่ยว</button>
+                <button type="button" data-filter="food"><span class="mi">restaurant</span> ของกิน</button>
+                <button type="button" data-filter="travel"><span class="mi">commute</span> เดินทาง/ที่พัก</button>
+            </div>
             <div class="timeline">
                 
                 <!-- Day 1 -->
@@ -1449,6 +1497,21 @@
             'jogai', 'tanuki', 'tanukiya', 'sweets', 'milkmura', 'jingisukan',
             'airport', 'rental', 'dmk'];
 
+        // Every plan item is tagged food / place / travel so it can be filtered and badged by symbol
+        var CATS = {
+            food: { icon: 'restaurant', label: 'ของกิน', cls: 'cat-food' },
+            place: { icon: 'photo_camera', label: 'ที่เที่ยว', cls: 'cat-place' },
+            travel: { icon: 'commute', label: 'เดินทาง/ที่พัก', cls: 'cat-travel' }
+        };
+        var FOOD_KEYS = ['ganso', 'hachikyo', 'nijo', 'ichigen', 'soupcurry', 'hanamaru', 'mil', 'kani',
+            'milkmura', 'jingisukan', 'sapporobeer', 'hokkaidomilk', 'sweets', 'tanukiya'];
+        var TRAVEL_KEYS = ['dmk', 'airport', 'rental', 'hotel'];
+        function catOf(key) {
+            if (FOOD_KEYS.indexOf(key) >= 0) return 'food';
+            if (TRAVEL_KEYS.indexOf(key) >= 0) return 'travel';
+            return 'place';
+        }
+
         window.preloadedPhotos = [];
         document.querySelectorAll('.place-block').forEach(function (pb, i) {
             var badge = document.createElement('span');
@@ -1458,6 +1521,13 @@
             header.insertBefore(badge, header.firstChild);
 
             var key = planOrder[i];
+
+            var cat = catOf(key);
+            pb.dataset.cat = cat;
+            var catEl = document.createElement('span');
+            catEl.className = 'cat-badge ' + CATS[cat].cls;
+            catEl.innerHTML = '<span class="mi">' + CATS[cat].icon + '</span> ' + CATS[cat].label;
+            header.appendChild(catEl);
             if (key !== 'airport' && key !== 'dmk' && key !== 'rental') {
                 var photos = document.createElement('div');
                 photos.className = 'place-photos';
@@ -1540,7 +1610,7 @@
             var icon, text, no = '';
             if (card.classList.contains('place-block')) {
                 var h = card.querySelector('.place-header').cloneNode(true);
-                h.querySelectorAll('.map-link, .dist-badge, .place-check').forEach(function (n) { n.remove(); });
+                h.querySelectorAll('.map-link, .dist-badge, .place-check, .cat-badge').forEach(function (n) { n.remove(); });
                 var nb = h.querySelector('.no-badge');
                 if (nb) { no = nb.textContent; nb.remove(); }
                 var ic = h.querySelector('.mi');
@@ -1610,7 +1680,7 @@
             var head = card && card.querySelector('.place-header');
             if (head) {
                 var clone = head.cloneNode(true);
-                clone.querySelectorAll('.map-link, .dist-badge, .place-check, .no-badge, .mi').forEach(function (n) { n.remove(); });
+                clone.querySelectorAll('.map-link, .dist-badge, .place-check, .no-badge, .cat-badge, .mi').forEach(function (n) { n.remove(); });
                 sig = clone.textContent.replace(/\s+/g, ' ').trim();
             }
             var vid = cardKey(sig);
@@ -1684,6 +1754,29 @@
         function openOptionsModal() { document.getElementById('optionsModal').style.display = 'flex'; }
         function closeModal(id) { document.getElementById(id).style.display = 'none'; }
         function closeModalOnOutside(e, id) { if (e.target.id === id) closeModal(id); }
+
+        // Category filter: hide plan items that are not in the selected category, and whole days left empty
+        (function () {
+            var bar = document.getElementById('catFilter');
+            if (!bar) return;
+            bar.addEventListener('click', function (e) {
+                var btn = e.target.closest('button[data-filter]');
+                if (!btn) return;
+                var want = btn.dataset.filter;
+                bar.querySelectorAll('button[data-filter]').forEach(function (b) {
+                    b.classList.toggle('active', b === btn);
+                });
+                document.querySelectorAll('.timeline-item').forEach(function (item) {
+                    var shown = 0;
+                    item.querySelectorAll('.place-block').forEach(function (pb) {
+                        var show = want === 'all' || pb.dataset.cat === want;
+                        pb.classList.toggle('cat-hide', !show);
+                        if (show) shown++;
+                    });
+                    item.classList.toggle('cat-hide', shown === 0);
+                });
+            });
+        })();
 
         
     </script>
