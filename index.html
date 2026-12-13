@@ -445,6 +445,23 @@
             background: #fafafa;
             font-size: 0.82rem;
         }
+        /* Outbound legs are green, return legs orange */
+        .flight-card.outbound {
+            border-color: #bbf7d0;
+            border-left: 4px solid #16a34a;
+            background: #f0fdf4;
+        }
+        .flight-card.outbound strong { color: #15803d; }
+        .flight-card.outbound .mi { color: #16a34a; }
+        .flight-card.outbound > div:first-child { border-bottom-color: #bbf7d0 !important; }
+        .flight-card.inbound {
+            border-color: #fed7aa;
+            border-left: 4px solid #ea580c;
+            background: #fff7ed;
+        }
+        .flight-card.inbound strong { color: #c2410c; }
+        .flight-card.inbound .mi { color: #ea580c; }
+        .flight-card.inbound > div:first-child { border-bottom-color: #fed7aa !important; }
         /* Compact key/value table used by the car pickup & return steps */
         .info-table {
             width: 100%;
@@ -1136,8 +1153,8 @@
                 <div><span class="mi">person</span> Phimonphan Khaengkhan: <a href="tel:+66886242626" style="color:#b91c1c; font-weight:bold; text-decoration:none;">+66 88 624 2626</a></div>
             </div>
 
-            <div style="font-weight:bold; color:var(--primary); margin:8px 0 4px 0;"><span class="mi">flight_takeoff</span> ขาไป: DMK ➔ CTS (Wed, 3 Feb 2027)</div>
-            <div class="flight-card">
+            <div style="font-weight:bold; color:#15803d; margin:8px 0 4px 0;"><span class="mi" style="color:#16a34a;">flight_takeoff</span> ขาไป: DMK ➔ CTS (Wed, 3 Feb 2027)</div>
+            <div class="flight-card outbound">
                 <div style="display:flex; justify-content:space-between; border-bottom:1px dashed #cbd5e1; padding-bottom:4px; margin-bottom:4px;">
                     <strong>Thai AirAsia X (XJ 620)</strong>
                     <a href="docs/MFK4MD-00-XJ620-Somphop,%20Kham.pdf" target="_blank" rel="noopener" title="เปิด PDF" style="color:#e11d48; font-weight:bold; text-decoration:none;">PNR: MFK4MD <span class="mi">picture_as_pdf</span></a>
@@ -1146,7 +1163,7 @@
                 <div><span class="mi">person</span> Somphop Limrudee (Carry-on 7 kg)</div>
                 <div><span class="mi">person</span> Kham Nuanphong (Carry-on 7 kg)</div>
             </div>
-            <div class="flight-card">
+            <div class="flight-card outbound">
                 <div style="display:flex; justify-content:space-between; border-bottom:1px dashed #cbd5e1; padding-bottom:4px; margin-bottom:4px;">
                     <strong>Thai AirAsia X (XJ 620)</strong>
                     <a href="docs/GBBU5M-00-XJ620-Phimonphan.pdf" target="_blank" rel="noopener" title="เปิด PDF" style="color:#e11d48; font-weight:bold; text-decoration:none;">PNR: GBBU5M <span class="mi">picture_as_pdf</span></a>
@@ -1155,8 +1172,8 @@
                 <div><span class="mi">person</span> Phimonphan Khaengkhan (Checked 20 kg + Carry-on 7 kg)</div>
             </div>
 
-            <div style="font-weight:bold; color:var(--primary); margin:14px 0 4px 0;"><span class="mi">flight_land</span> ขากลับ: CTS ➔ DMK (Tue, 9 Feb 2027)</div>
-            <div class="flight-card">
+            <div style="font-weight:bold; color:#c2410c; margin:14px 0 4px 0;"><span class="mi" style="color:#ea580c;">flight_land</span> ขากลับ: CTS ➔ DMK (Tue, 9 Feb 2027)</div>
+            <div class="flight-card inbound">
                 <div style="display:flex; justify-content:space-between; border-bottom:1px dashed #cbd5e1; padding-bottom:4px; margin-bottom:4px;">
                     <strong>Thai AirAsia X (XJ 621)</strong>
                     <a href="docs/MD3HWZ-01-XJ621-Somphop.pdf" target="_blank" rel="noopener" title="เปิด PDF" style="color:#e11d48; font-weight:bold; text-decoration:none;">PNR: MD3HWZ <span class="mi">picture_as_pdf</span></a>
@@ -1165,7 +1182,7 @@
                 <div><span class="mi">person</span> Somphop Limrudee (Carry-on 7 kg)</div>
                 <div><span class="mi">person</span> Kham Nuanphong (Carry-on 7 kg)</div>
             </div>
-            <div class="flight-card">
+            <div class="flight-card inbound">
                 <div style="display:flex; justify-content:space-between; border-bottom:1px dashed #cbd5e1; padding-bottom:4px; margin-bottom:4px;">
                     <strong>Thai AirAsia X (XJ 621)</strong>
                     <a href="docs/GBBU5M-01-XJ621-Phimonphan.pdf" target="_blank" rel="noopener" title="เปิด PDF" style="color:#e11d48; font-weight:bold; text-decoration:none;">PNR: C8DR8F <span class="mi">picture_as_pdf</span></a>
