@@ -1,4 +1,4 @@
-const CACHE = 'sapporo2027-v22'; // bump when photos, PDFs or index.html change
+const CACHE = 'sapporo2027-v23'; // bump when photos, PDFs or index.html change
 const TILES = 'sapporo2027-tiles';
 const TILE_LIMIT = 400;
 
