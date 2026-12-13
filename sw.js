@@ -1,10 +1,10 @@
-const CACHE = 'sapporo2027-v19'; // bump when photos, PDFs or index.html change
+const CACHE = 'sapporo2027-v20'; // bump when photos, PDFs or index.html change
 const TILES = 'sapporo2027-tiles';
 const TILE_LIMIT = 400;
 
 const KEYS = ['hotel', 'susukino', 'ganso', 'zoo', 'odori', 'tvtower', 'hachikyo', 'buddha', 'nijo', 'ichigen',
   'biei', 'shirahige', 'bluepond', 'ningle', 'takino', 'moiwa', 'hanamaru', 'mil', 'tanuki', 'milkmura',
-  'jingisukan', 'kani', 'shikotsu', 'sapporobeer', 'hokkaidomilk', 'soupcurry', 'jogai', 'tanukiya', 'sweets'];
+  'jingisukan', 'kani', 'shikotsu', 'sapporobeer', 'hokkaidomilk', 'soupcurry', 'jogai', 'tanukiya', 'sweets', 'koganeyu'];
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const PDFS = ['Confirmation_for_Booking_ID_%23_2045501999.pdf', 'GBBU5M-00-XJ620-Phimonphan.pdf',
   'GBBU5M-01-XJ621-Phimonphan.pdf', 'MD3HWZ-01-XJ621-Somphop.pdf', 'MFK4MD-00-XJ620-Somphop,%20Kham.pdf'].map(f => 'docs/' + f);
