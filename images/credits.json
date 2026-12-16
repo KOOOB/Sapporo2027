@@ -273,48 +273,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Biei_Blue-pond.jpg"
   },
   {
-    "file": "kani/1.jpg",
-    "title": "File:Sapporo Kani Honke 札幌かに本家 (4936280159).jpg",
-    "artist": "Yusuke Kawasaki from Tokyo, Japan",
-    "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Sapporo_Kani_Honke_%E6%9C%AD%E5%B9%8C%E3%81%8B%E3%81%AB%E6%9C%AC%E5%AE%B6_(4936280159).jpg"
-  },
-  {
-    "file": "kani/2.jpg",
-    "title": "File:Kani Honke Ekimae 20181130.jpg",
-    "artist": "円周率３パーセント",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Kani_Honke_Ekimae_20181130.jpg"
-  },
-  {
-    "file": "kani/3.jpg",
-    "title": "File:Kani Doraku 1076.JPG",
-    "artist": "Gryffindor",
-    "license": "CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Kani_Doraku_1076.JPG"
-  },
-  {
-    "file": "takino/1.jpg",
-    "title": "File:SAKURAKO - Snow tube (13031835673).jpg",
-    "artist": "MIKI Yoshihito from Sapporo City, Hokkaido, Japan",
-    "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:SAKURAKO_-_Snow_tube_(13031835673).jpg"
-  },
-  {
-    "file": "takino/2.jpg",
-    "title": "File:SAKURAKO - Sledder. (32711348801).jpg",
-    "artist": "MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN",
-    "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:SAKURAKO_-_Sledder._(32711348801).jpg"
-  },
-  {
-    "file": "takino/3.jpg",
-    "title": "File:SAKURAKO roasts marshmallows on a stick. (13537331565).jpg",
-    "artist": "MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN",
-    "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:SAKURAKO_roasts_marshmallows_on_a_stick._(13537331565).jpg"
-  },
-  {
     "file": "moiwa/1.jpg",
     "title": "File:City nightscape of Sapporo from Mt. Moiwa 20260703b.jpg",
     "artist": "掬茶",
@@ -399,46 +357,46 @@
     "source": "https://commons.wikimedia.org/wiki/File:WINS-Sapporo-B01.jpeg"
   },
   {
-    "file": "milkmura/1.jpg",
-    "title": "File:Fight over a soft-serve ice cream! (31888849323).jpg",
-    "artist": "MIKI Yoshihito from Sapporo City, Hokkaido, Japan",
+    "file": "wonderland/1.jpg",
+    "title": "File:SAKURAKO - Let's go snowmobile! (16852918822).jpg",
+    "artist": "MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN",
     "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Fight_over_a_soft-serve_ice_cream!_(31888849323).jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:SAKURAKO_-_Let%27s_go_snowmobile!_(16852918822).jpg"
   },
   {
-    "file": "milkmura/2.jpg",
-    "title": "File:Lavender soft serve at Farm Tomita.jpg",
-    "artist": "Douglas Perkins",
-    "license": "CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Lavender_soft_serve_at_Farm_Tomita.jpg"
+    "file": "wonderland/2.jpg",
+    "title": "File:SAKURAKO - Snow Tube Slider. (23804484014).jpg",
+    "artist": "MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SAKURAKO_-_Snow_Tube_Slider._(23804484014).jpg"
   },
   {
-    "file": "milkmura/3.jpg",
-    "title": "File:Ice cream on the conveyor belt by Photocapy in Sapporo.jpg",
-    "artist": "Photocapy from Sapporo, Hokkaido",
+    "file": "wonderland/3.jpg",
+    "title": "File:SAKURAKO - Jozankei Mountain Party - YukiZanMai 2018. (24941194137).jpg",
+    "artist": "MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SAKURAKO_-_Jozankei_Mountain_Party_-_YukiZanMai_2018._(24941194137).jpg"
+  },
+  {
+    "file": "beermuseum/1.jpg",
+    "title": "File:Facade of Old Sapporo Factory - Now Sapporo Beer Museum - Sapporo - Hokkaido - Japan - 01 (47971117886).jpg",
+    "artist": "Adam Jones from Kelowna, BC, Canada",
     "license": "CC BY-SA 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Ice_cream_on_the_conveyor_belt_by_Photocapy_in_Sapporo.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Facade_of_Old_Sapporo_Factory_-_Now_Sapporo_Beer_Museum_-_Sapporo_-_Hokkaido_-_Japan_-_01_(47971117886).jpg"
   },
   {
-    "file": "jingisukan/1.jpg",
-    "title": "File:Jingisukan (46537378761).jpg",
-    "artist": "Raita Futo from Tokyo, Japan",
+    "file": "beermuseum/2.jpg",
+    "title": "File:Tasting Room - Sapporo Beer Museum - Sapporo - Hokkaido - Japan (47971137686).jpg",
+    "artist": "Adam Jones from Kelowna, BC, Canada",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tasting_Room_-_Sapporo_Beer_Museum_-_Sapporo_-_Hokkaido_-_Japan_(47971137686).jpg"
+  },
+  {
+    "file": "beermuseum/3.jpg",
+    "title": "File:Sapporo Beer Museum.jpg",
+    "artist": "MIKI Yoshihito (derivative work: MrPanyGoff)",
     "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Jingisukan_(46537378761).jpg"
-  },
-  {
-    "file": "jingisukan/2.jpg",
-    "title": "File:MuttonJingisukan.jpg",
-    "artist": "Tokyofood",
-    "license": "CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:MuttonJingisukan.jpg"
-  },
-  {
-    "file": "jingisukan/3.jpg",
-    "title": "File:Genghis Khan dish.jpg",
-    "artist": "Douglas Perkins",
-    "license": "CC0",
-    "source": "https://commons.wikimedia.org/wiki/File:Genghis_Khan_dish.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Sapporo_Beer_Museum.jpg"
   },
   {
     "file": "ningle/1.jpg",
@@ -523,27 +481,6 @@
     "artist": "Otkoyg",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:%E3%82%B9%E3%83%BC%E3%83%97%E3%82%AB%E3%83%AC%E3%83%BC_Soup_Curry.jpg"
-  },
-  {
-    "file": "sapporobeer/1.jpg",
-    "title": "File:Sapporo Classic Japan-only Vintage edition.jpg",
-    "artist": "Sgroey",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Sapporo_Classic_Japan-only_Vintage_edition.jpg"
-  },
-  {
-    "file": "sapporobeer/2.jpg",
-    "title": "File:Sapporo-Kuro-Label(and Hokkaido-Draft beer) cans of old design.jpg",
-    "artist": "Sashimi02224",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Sapporo-Kuro-Label(and_Hokkaido-Draft_beer)_cans_of_old_design.jpg"
-  },
-  {
-    "file": "sapporobeer/3.jpg",
-    "title": "File:Beer mug in Japan - nov 6 2017.jpg",
-    "artist": "nesnad",
-    "license": "CC0",
-    "source": "https://commons.wikimedia.org/wiki/File:Beer_mug_in_Japan_-_nov_6_2017.jpg"
   },
   {
     "file": "tanukiya/1.jpg",
